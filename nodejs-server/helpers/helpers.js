@@ -415,6 +415,12 @@ module.exports.parse_data_qsp = function(data_query){
     }
   });
 
+  // if we only have negated variables, treat it as if 'all,except-data-values' was in the token set
+  if(negated_variables.length === tokens.length ) {
+    flags.push('except-data-values');
+    flags.push('all');
+  }
+
   return [negated_variables, flags, variables, allQcFlags];
 }
 
